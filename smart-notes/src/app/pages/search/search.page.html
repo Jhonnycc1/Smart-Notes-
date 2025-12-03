@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Buscar notas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label position="stacked">Término de búsqueda</ion-label>
+    <ion-input [(ngModel)]="term" (ionChange)="search()"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>Color</ion-label>
+    <ion-select [(ngModel)]="color" (ionChange)="search()">
+      <ion-select-option value="">Todos</ion-select-option>
+      <ion-select-option value="yellow">Amarillo</ion-select-option>
+      <ion-select-option value="blue">Azul</ion-select-option>
+      <ion-select-option value="green">Verde</ion-select-option>
+      <ion-select-option value="default">Blanco</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item *ngIf="tags.length">
+    <ion-label>Etiqueta</ion-label>
+    <ion-select [(ngModel)]="tag" (ionChange)="search()">
+      <ion-select-option value="">Todas</ion-select-option>
+      <ion-select-option *ngFor="let t of tags" [value]="t">{{ t }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-button fill="clear" size="small" (click)="clearFilters()">
+    Limpiar filtros
+  </ion-button>
+
+  <ion-list *ngIf="results.length; else noResults">
+    <ion-item *ngFor="let note of results" (click)="editNote(note)" [ngClass]="getColorClass(note)">
+      <ion-label>
+        <h2>{{ note.title }}</h2>
+        <p>{{ note.content | slice:0:80 }}{{ note.content.length > 80 ? '...' : '' }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #noResults>
+    <p class="empty">No se encontraron notas con los filtros actuales.</p>
+  </ng-template>
+
+</ion-content>

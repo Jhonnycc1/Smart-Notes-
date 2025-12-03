@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label>Modo oscuro</ion-label>
+    <ion-toggle [(ngModel)]="darkTheme" (ionChange)="toggleTheme()"></ion-toggle>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-label color="danger">Eliminar todas las notas</ion-label>
+    <ion-button color="danger" fill="outline" (click)="clearAllNotes()">
+      Eliminar
+    </ion-button>
+  </ion-item>
+
+</ion-content>

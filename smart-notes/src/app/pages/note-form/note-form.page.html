@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ isEdit ? 'Editar nota' : 'Nueva nota' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-item>
+    <ion-label position="stacked">Título</ion-label>
+    <ion-input [(ngModel)]="title"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Contenido</ion-label>
+    <ion-textarea rows="6" [(ngModel)]="content"></ion-textarea>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Color</ion-label>
+    <ion-select [(ngModel)]="color">
+      <ion-select-option value="yellow">Amarillo</ion-select-option>
+      <ion-select-option value="blue">Azul</ion-select-option>
+      <ion-select-option value="green">Verde</ion-select-option>
+      <ion-select-option value="default">Blanco</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Etiquetas (separadas por coma)</ion-label>
+    <ion-input placeholder="estudio, trabajo, ideas" [(ngModel)]="tagsText"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Imagen (opcional)</ion-label>
+    <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+  </ion-item>
+
+  <div *ngIf="imagePreview" class="image-preview">
+    <ion-label>Vista previa:</ion-label>
+    <img [src]="imagePreview">
+  </div>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="save()">
+    Guardar
+  </ion-button>
+
+</ion-content>

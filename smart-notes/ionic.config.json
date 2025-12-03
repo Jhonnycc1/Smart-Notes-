@@ -1,0 +1,7 @@
+{
+  "name": "smart-notes",
+  "type": "angular",
+  "integrations": {
+    "capacitor": {}
+  }
+}
